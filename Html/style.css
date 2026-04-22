@@ -1,0 +1,131 @@
+/* Minimal styles for the basketball court demo */
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* make the body a positioned ancestor so absolute children like #scoreboard
+     are placed relative to the viewport area of the page */
+  position: relative;
+}
+
+canvas#court {
+  background: #6f4e37; /* fallback floor color */
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  image-rendering: crisp-edges;
+}
+
+/* Scoreboard styling */
+
+#scoreboard {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  font-weight: 700;
+  display: flex;
+  gap: 24px;
+  background: rgba(0,0,0,0.45);
+  padding: 8px 14px;
+  border-radius: 8px;
+  z-index: 9999; /* ensure it's above the canvas */
+  pointer-events: none; /* optional: clicks pass through to canvas */
+}
+
+#scoreboard span {
+  color: #fff;
+}
+
+body {
+  background: #333;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+#scoreboard {
+  background: #222;
+  padding: 10px;
+  border-radius: 5px;
+  margin: 10px;
+  border: 2px solid #f0c060;
+}
+
+canvas {
+  border: 4px solid #555;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* GameBoy-style controller */
+.gameboy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  background: linear-gradient(180deg, #474458, #1401e0);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+
+.screen-bezel {
+  background: #111;
+  padding: 8px;
+  border-radius: 10px;
+}
+
+.controller {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 680px;
+  justify-content: space-between;
+}
+
+.dpad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.dpad-row { display:flex; gap:6px; align-items:center; }
+
+.controller-button {
+  background: #333;
+  color: white;
+  border: 2px solid #222;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.controller-button:active { transform: translateY(1px); }
+
+.actions { display:flex; gap:12px; align-items:center; }
+.start-select { display:flex; gap:8px; align-items:center; }
+
+/* Larger round A/B buttons */
+.btn-a, .btn-b {
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, #ff7f7f, #cc3f3f);
+  border: 2px solid #7a1f1f;
+}
+
+.btn-b { background: radial-gradient(circle at 30% 30%, #7fbfff, #3f7fcc); border-color:#1f4b7a; }
+
+@media (max-width: 760px) {
+  .controller { width: 92%; }
+  canvas#court { width: 100%; height: auto; max-width: 680px; }
+}

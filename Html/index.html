@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basketball Court</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="scoreboard"> 
+  <span id="playerScore">Player Score: 0</span>
+  <span id="computerScore">Computer Score: 0</span>
+</div>
+  <div class="gameboy">
+    <div class="screen-bezel">
+      <canvas id="court" width="680" height="400"></canvas>
+    </div>
+
+    <div class="controller">
+      <div class="dpad">
+        <button class="controller-button dpad-up" data-key="w" aria-label="Up">▲</button>
+        <div class="dpad-row">
+          <button class="controller-button dpad-left" data-key="a" aria-label="Left">◀</button>
+          <button class="controller-button dpad-down" data-key="s" aria-label="Down">▼</button>
+          <button class="controller-button dpad-right" data-key="d" aria-label="Right">▶</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="controller-button btn-b" data-key=" " aria-label="Shoot (A)">A</button>
+        <button class="controller-button btn-a" data-key="e" aria-label="Action (B)">B</button>
+      </div>
+
+      <div class="start-select">
+        <button class="controller-button start" data-action="start" aria-label="Start">Start</button>
+        <button class="controller-button select" data-action="select" aria-label="Select">Select</button>
+      </div>
+    </div>
+  </div>
+  <script src="../Javascript/game.js"></script>
+</body>
+</html>
